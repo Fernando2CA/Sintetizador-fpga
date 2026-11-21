@@ -1,0 +1,14 @@
+db/
+incremental_db/
+output_files/
+simulation/
+work/
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.qws
+*.wlf
+modelsim.ini
+transcript
