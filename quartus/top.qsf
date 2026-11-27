@@ -63,7 +63,7 @@ set_global_assignment -name VHDL_FILE ../src/dds_nota.vhd
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
-set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_mezclador -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_tremolo -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_dds_nota -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_dds_nota
 set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "20 ms" -section_id tb_dds_nota
@@ -89,6 +89,11 @@ set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_volumen
 set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "15 us" -section_id tb_volumen
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_volumen -section_id tb_volumen
 set_global_assignment -name VHDL_FILE ../src/mezclador.vhd
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_mezclador -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_mezclador
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "10 us" -section_id tb_mezclador
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_mezclador -section_id tb_mezclador
+set_global_assignment -name VHDL_FILE ../src/tremolo.vhd
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/dds_nota.vhd -section_id tb_dds_nota
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_dds_nota.vhd -section_id tb_dds_nota
@@ -100,9 +105,11 @@ set_global_assignment -name EDA_TEST_BENCH_FILE ../src/adsr.vhd -section_id tb_a
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_adsr.vhd -section_id tb_adsr
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/volumen.vhd -section_id tb_volumen
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_volumen.vhd -section_id tb_volumen
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_mezclador -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_mezclador
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "10 us" -section_id tb_mezclador
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_mezclador -section_id tb_mezclador
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/mezclador.vhd -section_id tb_mezclador
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_mezclador.vhd -section_id tb_mezclador
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_tremolo -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_tremolo
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "210 ms" -section_id tb_tremolo
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_tremolo -section_id tb_tremolo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/tremolo.vhd -section_id tb_tremolo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_tremolo.vhd -section_id tb_tremolo
