@@ -60,7 +60,7 @@ set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
-set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_keypad -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_decod_teclado -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_dds_nota -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_dds_nota
 set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "20 ms" -section_id tb_dds_nota
@@ -113,6 +113,8 @@ set_global_assignment -name VHDL_FILE ../tb/tb_keypad.vhd
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_keypad -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_keypad
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_keypad -section_id tb_keypad
+set_global_assignment -name VHDL_FILE ../src/decod_teclado.vhd
+set_global_assignment -name VHDL_FILE ../tb/tb_decod_teclado.vhd
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/dds_nota.vhd -section_id tb_dds_nota
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_dds_nota.vhd -section_id tb_dds_nota
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/gen_onda.vhd -section_id tb_gen_onda
@@ -141,3 +143,8 @@ set_global_assignment -name EDA_TEST_BENCH_FILE ../src/sync_reset.vhd -section_i
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_sync_reset.vhd -section_id tb_sync_reset
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/keypad.vhd -section_id tb_keypad
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_keypad.vhd -section_id tb_keypad
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_decod_teclado -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_decod_teclado
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_decod_teclado -section_id tb_decod_teclado
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/decod_teclado.vhd -section_id tb_decod_teclado
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_decod_teclado.vhd -section_id tb_decod_teclado
