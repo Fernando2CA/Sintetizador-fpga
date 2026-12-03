@@ -39,46 +39,75 @@
 
 set_global_assignment -name FAMILY "MAX 10"
 set_global_assignment -name DEVICE 10M50DAF484C7G
-set_global_assignment -name TOP_LEVEL_ENTITY top
+set_global_assignment -name TOP_LEVEL_ENTITY lcd_texto
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 25.1STD.0
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "12:10:01  NOVEMBER 27, 2026"
-set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name LAST_QUARTUS_VERSION "24.1std.0 Lite Edition"
+set_global_assignment -name VHDL_FILE ../src/top.vhd
+set_global_assignment -name VHDL_FILE ../src/synth_pkg.vhd
 set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
 set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
-set_global_assignment -name EDA_SIMULATION_TOOL "Questa Altera FPGA (VHDL)"
-set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name EDA_SIMULATION_TOOL "Questa Intel FPGA (VHDL)"
 set_global_assignment -name EDA_OUTPUT_DATA_FORMAT VHDL -section_id eda_simulation
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_timing
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name VHDL_FILE ../src/dds_nota.vhd
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
-
-# -------------------------------------------------------------------------- #
-# Archivos VHDL del proyecto (paquetes primero)
-# -------------------------------------------------------------------------- #
-set_global_assignment -name VHDL_FILE ../src/synth_pkg.vhd
-set_global_assignment -name VHDL_FILE ../src/indic_pkg.vhd
-set_global_assignment -name VHDL_FILE ../src/sync_reset.vhd
-set_global_assignment -name VHDL_FILE ../src/top.vhd
-set_global_assignment -name VHDL_FILE ../src/dds_nota.vhd
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_dds_nota
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "20 ms" -section_id tb_dds_nota
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_dds_nota -section_id tb_dds_nota
 set_global_assignment -name VHDL_FILE ../src/gen_onda.vhd
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_gen_onda
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "25 us" -section_id tb_gen_onda
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_gen_onda -section_id tb_gen_onda
 set_global_assignment -name VHDL_FILE ../src/pwm.vhd
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_pwm
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "120 us" -section_id tb_pwm
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_pwm -section_id tb_pwm
 set_global_assignment -name VHDL_FILE ../src/adsr.vhd
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_adsr
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "80 ms" -section_id tb_adsr
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_adsr -section_id tb_adsr
 set_global_assignment -name VHDL_FILE ../src/volumen.vhd
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_volumen
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "15 us" -section_id tb_volumen
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_volumen -section_id tb_volumen
 set_global_assignment -name VHDL_FILE ../src/mezclador.vhd
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_mezclador
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "10 us" -section_id tb_mezclador
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_mezclador -section_id tb_mezclador
 set_global_assignment -name VHDL_FILE ../src/tremolo.vhd
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_tremolo
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "210 ms" -section_id tb_tremolo
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_tremolo -section_id tb_tremolo
 set_global_assignment -name VHDL_FILE ../src/cadena_audio.vhd
-set_global_assignment -name VHDL_FILE ../src/keypad.vhd
-set_global_assignment -name VHDL_FILE ../tb/tb_keypad.vhd
-set_global_assignment -name VHDL_FILE ../src/decod_teclado.vhd
-set_global_assignment -name VHDL_FILE ../tb/tb_decod_teclado.vhd
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/dds_nota.vhd -section_id tb_dds_nota
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_dds_nota.vhd -section_id tb_dds_nota
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/gen_onda.vhd -section_id tb_gen_onda
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_gen_onda.vhd -section_id tb_gen_onda
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/pwm.vhd -section_id tb_pwm
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_pwm.vhd -section_id tb_pwm
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/adsr.vhd -section_id tb_adsr
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_adsr.vhd -section_id tb_adsr
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/volumen.vhd -section_id tb_volumen
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_volumen.vhd -section_id tb_volumen
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/mezclador.vhd -section_id tb_mezclador
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_mezclador.vhd -section_id tb_mezclador
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/tremolo.vhd -section_id tb_tremolo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_tremolo.vhd -section_id tb_tremolo
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_cadena_audio
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_cadena_audio -section_id tb_cadena_audio
+
+
+#-----------------------------------------------#
+
+# Archivos del proyecto (indic_pkg va PRIMERO: lo usan casi todos; synth_pkg ya esta)
+set_global_assignment -name VHDL_FILE ../src/indic_pkg.vhd
 set_global_assignment -name VHDL_FILE ../src/base_tiempo.vhd
 set_global_assignment -name VHDL_FILE ../src/metronomo.vhd
 set_global_assignment -name VHDL_FILE ../src/secuenciador.vhd
@@ -87,66 +116,81 @@ set_global_assignment -name VHDL_FILE ../src/lcd_texto.vhd
 set_global_assignment -name VHDL_FILE ../src/lcd_i2c.vhd
 set_global_assignment -name VHDL_FILE ../src/bloque_tiempo.vhd
 set_global_assignment -name VHDL_FILE ../src/bloque_indicadores.vhd
-
-# -------------------------------------------------------------------------- #
-# Configuracion de Testbenches (Questa / NativeLink)
-# -------------------------------------------------------------------------- #
+ 
+# Testbenches (Assignments > Settings > Simulation > Test Benches)
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_base_tiempo -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_base_tiempo
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "60 ms" -section_id tb_base_tiempo
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_base_tiempo -section_id tb_base_tiempo
+ 
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_metronomo -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_metronomo
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "500 ms" -section_id tb_metronomo
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_metronomo -section_id tb_metronomo
+ 
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_secuenciador -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_secuenciador
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "1 ms" -section_id tb_secuenciador
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_secuenciador -section_id tb_secuenciador
+ 
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_display_led -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_display_led
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "100 ns" -section_id tb_display_led
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_display_led -section_id tb_display_led
+ 
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_lcd_texto -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_lcd_texto
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "100 ns" -section_id tb_lcd_texto
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_lcd_texto -section_id tb_lcd_texto
+ 
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_lcd_i2c -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_lcd_i2c
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "150 ms" -section_id tb_lcd_i2c
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_lcd_i2c -section_id tb_lcd_i2c
+ 
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_bloque_tiempo -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_bloque_tiempo
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "12 ms" -section_id tb_bloque_tiempo
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_bloque_tiempo -section_id tb_bloque_tiempo
+ 
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_bloque_indicadores -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_bloque_indicadores
+set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "4 ms" -section_id tb_bloque_indicadores
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_bloque_indicadores -section_id tb_bloque_indicadores
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
-set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_decod_teclado -section_id eda_simulation
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_dds_nota -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_dds_nota
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "20 ms" -section_id tb_dds_nota
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_dds_nota -section_id tb_dds_nota
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/dds_nota.vhd -section_id tb_dds_nota
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_dds_nota.vhd -section_id tb_dds_nota
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_gen_onda -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_gen_onda
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "25 us" -section_id tb_gen_onda
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_gen_onda -section_id tb_gen_onda
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/gen_onda.vhd -section_id tb_gen_onda
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_gen_onda.vhd -section_id tb_gen_onda
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_pwm -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_pwm
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "120 us" -section_id tb_pwm
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_pwm -section_id tb_pwm
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/pwm.vhd -section_id tb_pwm
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_pwm.vhd -section_id tb_pwm
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_adsr -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_adsr
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "80 ms" -section_id tb_adsr
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_adsr -section_id tb_adsr
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/adsr.vhd -section_id tb_adsr
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_adsr.vhd -section_id tb_adsr
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_volumen -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_volumen
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "15 us" -section_id tb_volumen
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_volumen -section_id tb_volumen
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/volumen.vhd -section_id tb_volumen
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_volumen.vhd -section_id tb_volumen
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_mezclador -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_mezclador
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "10 us" -section_id tb_mezclador
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_mezclador -section_id tb_mezclador
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/mezclador.vhd -section_id tb_mezclador
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_mezclador.vhd -section_id tb_mezclador
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_tremolo -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_tremolo
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "210 ms" -section_id tb_tremolo
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_tremolo -section_id tb_tremolo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/tremolo.vhd -section_id tb_tremolo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_tremolo.vhd -section_id tb_tremolo
-
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_lcd_texto -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_cadena_audio -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "80 ms" -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_cadena_audio -section_id tb_cadena_audio
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_base_tiempo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/base_tiempo.vhd -section_id tb_base_tiempo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_base_tiempo.vhd -section_id tb_base_tiempo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_metronomo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/metronomo.vhd -section_id tb_metronomo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_metronomo.vhd -section_id tb_metronomo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_secuenciador
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/secuenciador.vhd -section_id tb_secuenciador
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_secuenciador.vhd -section_id tb_secuenciador
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_display_led
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/display_led.vhd -section_id tb_display_led
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_display_led.vhd -section_id tb_display_led
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_lcd_texto
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/lcd_texto.vhd -section_id tb_lcd_texto
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_lcd_texto.vhd -section_id tb_lcd_texto
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_lcd_i2c
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/lcd_i2c.vhd -section_id tb_lcd_i2c
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_lcd_i2c.vhd -section_id tb_lcd_i2c
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_bloque_tiempo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/base_tiempo.vhd -section_id tb_bloque_tiempo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/metronomo.vhd -section_id tb_bloque_tiempo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/secuenciador.vhd -section_id tb_bloque_tiempo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/bloque_tiempo.vhd -section_id tb_bloque_tiempo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_bloque_tiempo.vhd -section_id tb_bloque_tiempo
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_bloque_indicadores
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/display_led.vhd -section_id tb_bloque_indicadores
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/lcd_texto.vhd -section_id tb_bloque_indicadores
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/lcd_i2c.vhd -section_id tb_bloque_indicadores
+set_global_assignment -name EDA_TEST_BENCH_FILE ../src/bloque_indicadores.vhd -section_id tb_bloque_indicadores
+set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_bloque_indicadores.vhd -section_id tb_bloque_indicadores
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/dds_nota.vhd -section_id tb_cadena_audio
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/gen_onda.vhd -section_id tb_cadena_audio
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/adsr.vhd -section_id tb_cadena_audio
@@ -156,94 +200,7 @@ set_global_assignment -name EDA_TEST_BENCH_FILE ../src/mezclador.vhd -section_id
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/pwm.vhd -section_id tb_cadena_audio
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/cadena_audio.vhd -section_id tb_cadena_audio
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_cadena_audio.vhd -section_id tb_cadena_audio
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_sync_reset -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_sync_reset
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_sync_reset -section_id tb_sync_reset
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/synth_pkg.vhd -section_id tb_sync_reset
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/sync_reset.vhd -section_id tb_sync_reset
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_sync_reset.vhd -section_id tb_sync_reset
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_keypad -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_keypad
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_keypad -section_id tb_keypad
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/keypad.vhd -section_id tb_keypad
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_keypad.vhd -section_id tb_keypad
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_decod_teclado -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_decod_teclado
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_decod_teclado -section_id tb_decod_teclado
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/decod_teclado.vhd -section_id tb_decod_teclado
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_decod_teclado.vhd -section_id tb_decod_teclado
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_base_tiempo -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_base_tiempo
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "60 ms" -section_id tb_base_tiempo
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_base_tiempo -section_id tb_base_tiempo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_base_tiempo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/base_tiempo.vhd -section_id tb_base_tiempo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_base_tiempo.vhd -section_id tb_base_tiempo
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_metronomo -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_metronomo
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "500 ms" -section_id tb_metronomo
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_metronomo -section_id tb_metronomo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_metronomo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/metronomo.vhd -section_id tb_metronomo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_metronomo.vhd -section_id tb_metronomo
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_secuenciador -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_secuenciador
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "1 ms" -section_id tb_secuenciador
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_secuenciador -section_id tb_secuenciador
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_secuenciador
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/secuenciador.vhd -section_id tb_secuenciador
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_secuenciador.vhd -section_id tb_secuenciador
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_display_led -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_display_led
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "100 ns" -section_id tb_display_led
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_display_led -section_id tb_display_led
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_display_led
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/display_led.vhd -section_id tb_display_led
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_display_led.vhd -section_id tb_display_led
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_lcd_texto -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_lcd_texto
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "100 ns" -section_id tb_lcd_texto
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_lcd_texto -section_id tb_lcd_texto
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_lcd_texto
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/lcd_texto.vhd -section_id tb_lcd_texto
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_lcd_texto.vhd -section_id tb_lcd_texto
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_lcd_i2c -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_lcd_i2c
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "150 ms" -section_id tb_lcd_i2c
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_lcd_i2c -section_id tb_lcd_i2c
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_lcd_i2c
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/lcd_i2c.vhd -section_id tb_lcd_i2c
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_lcd_i2c.vhd -section_id tb_lcd_i2c
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_bloque_tiempo -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_bloque_tiempo
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "12 ms" -section_id tb_bloque_tiempo
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_bloque_tiempo -section_id tb_bloque_tiempo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_bloque_tiempo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/base_tiempo.vhd -section_id tb_bloque_tiempo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/metronomo.vhd -section_id tb_bloque_tiempo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/secuenciador.vhd -section_id tb_bloque_tiempo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/bloque_tiempo.vhd -section_id tb_bloque_tiempo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_bloque_tiempo.vhd -section_id tb_bloque_tiempo
-
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_bloque_indicadores -section_id eda_simulation
-set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_bloque_indicadores
-set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "4 ms" -section_id tb_bloque_indicadores
-set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_bloque_indicadores -section_id tb_bloque_indicadores
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/indic_pkg.vhd -section_id tb_bloque_indicadores
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/display_led.vhd -section_id tb_bloque_indicadores
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/lcd_texto.vhd -section_id tb_bloque_indicadores
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/lcd_i2c.vhd -section_id tb_bloque_indicadores
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/bloque_indicadores.vhd -section_id tb_bloque_indicadores
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_bloque_indicadores.vhd -section_id tb_bloque_indicadores
-
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
