@@ -48,19 +48,13 @@ set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
 set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
 set_global_assignment -name EDA_SIMULATION_TOOL "Questa Altera FPGA (VHDL)"
-set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
 set_global_assignment -name EDA_OUTPUT_DATA_FORMAT VHDL -section_id eda_simulation
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_timing
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_symbol
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_signal_integrity
 set_global_assignment -name EDA_GENERATE_FUNCTIONAL_NETLIST OFF -section_id eda_board_design_boundary_scan
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
-set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
-set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_decod_teclado -section_id eda_simulation
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_dds_nota -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_dds_nota
 set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "20 ms" -section_id tb_dds_nota
@@ -89,32 +83,15 @@ set_global_assignment -name EDA_TEST_BENCH_NAME tb_tremolo -section_id eda_simul
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_tremolo
 set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "210 ms" -section_id tb_tremolo
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_tremolo -section_id tb_tremolo
-set_global_assignment -name EDA_TEST_BENCH_NAME tb_cadena_audio -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_cadena_audio
 set_global_assignment -name EDA_TEST_BENCH_RUN_SIM_FOR "80 ms" -section_id tb_cadena_audio
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_cadena_audio -section_id tb_cadena_audio
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_sync_reset -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_sync_reset
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_sync_reset -section_id tb_sync_reset
-set_global_assignment -name VHDL_FILE ../src/sync_reset.vhd
-set_global_assignment -name VHDL_FILE ../src/top.vhd
-set_global_assignment -name VHDL_FILE ../src/synth_pkg.vhd
-set_global_assignment -name VHDL_FILE ../src/dds_nota.vhd
-set_global_assignment -name VHDL_FILE ../src/gen_onda.vhd
-set_global_assignment -name VHDL_FILE ../src/pwm.vhd
-set_global_assignment -name VHDL_FILE ../src/adsr.vhd
-set_global_assignment -name VHDL_FILE ../src/volumen.vhd
-set_global_assignment -name VHDL_FILE ../src/mezclador.vhd
-set_global_assignment -name VHDL_FILE ../src/tremolo.vhd
-set_global_assignment -name VHDL_FILE ../src/cadena_audio.vhd
-set_global_assignment -name VHDL_FILE ../src/keypad.vhd
-set_global_assignment -name VHDL_FILE ../tb/tb_keypad.vhd
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_keypad -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_keypad
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_keypad -section_id tb_keypad
-set_global_assignment -name VHDL_FILE ../src/decod_teclado.vhd
-set_global_assignment -name VHDL_FILE ../tb/tb_decod_teclado.vhd
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/dds_nota.vhd -section_id tb_dds_nota
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_dds_nota.vhd -section_id tb_dds_nota
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/gen_onda.vhd -section_id tb_gen_onda
@@ -129,15 +106,6 @@ set_global_assignment -name EDA_TEST_BENCH_FILE ../src/mezclador.vhd -section_id
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_mezclador.vhd -section_id tb_mezclador
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/tremolo.vhd -section_id tb_tremolo
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_tremolo.vhd -section_id tb_tremolo
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/dds_nota.vhd -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/gen_onda.vhd -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/adsr.vhd -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/volumen.vhd -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/tremolo.vhd -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/mezclador.vhd -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/pwm.vhd -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_FILE ../src/cadena_audio.vhd -section_id tb_cadena_audio
-set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_cadena_audio.vhd -section_id tb_cadena_audio
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/synth_pkg.vhd -section_id tb_sync_reset
 set_global_assignment -name EDA_TEST_BENCH_FILE ../src/sync_reset.vhd -section_id tb_sync_reset
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_sync_reset.vhd -section_id tb_sync_reset
@@ -152,15 +120,6 @@ set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_decod_teclado.vhd -sect
 #-----------------------------------------------#
 
 # Archivos del proyecto (indic_pkg va PRIMERO: lo usan casi todos; synth_pkg ya esta)
-set_global_assignment -name VHDL_FILE ../src/indic_pkg.vhd
-set_global_assignment -name VHDL_FILE ../src/base_tiempo.vhd
-set_global_assignment -name VHDL_FILE ../src/metronomo.vhd
-set_global_assignment -name VHDL_FILE ../src/secuenciador.vhd
-set_global_assignment -name VHDL_FILE ../src/display_led.vhd
-set_global_assignment -name VHDL_FILE ../src/lcd_texto.vhd
-set_global_assignment -name VHDL_FILE ../src/lcd_i2c.vhd
-set_global_assignment -name VHDL_FILE ../src/bloque_tiempo.vhd
-set_global_assignment -name VHDL_FILE ../src/bloque_indicadores.vhd
  
 # Testbenches (Assignments > Settings > Simulation > Test Benches)
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_base_tiempo -section_id eda_simulation
@@ -248,4 +207,29 @@ set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_cadena_audio.vhd -secti
 set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
 set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
 set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name EDA_NETLIST_WRITER_OUTPUT_DIR simulation/questa -section_id eda_simulation
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name VHDL_FILE ../src/sync_reset.vhd
+set_global_assignment -name VHDL_FILE ../src/top.vhd
+set_global_assignment -name VHDL_FILE ../src/synth_pkg.vhd
+set_global_assignment -name VHDL_FILE ../src/dds_nota.vhd
+set_global_assignment -name VHDL_FILE ../src/gen_onda.vhd
+set_global_assignment -name VHDL_FILE ../src/pwm.vhd
+set_global_assignment -name VHDL_FILE ../src/adsr.vhd
+set_global_assignment -name VHDL_FILE ../src/volumen.vhd
+set_global_assignment -name VHDL_FILE ../src/mezclador.vhd
+set_global_assignment -name VHDL_FILE ../src/tremolo.vhd
+set_global_assignment -name VHDL_FILE ../src/cadena_audio.vhd
+set_global_assignment -name VHDL_FILE ../src/keypad.vhd
+set_global_assignment -name VHDL_FILE ../tb/tb_keypad.vhd
+set_global_assignment -name VHDL_FILE ../src/decod_teclado.vhd
+set_global_assignment -name VHDL_FILE ../tb/tb_decod_teclado.vhd
+set_global_assignment -name VHDL_FILE ../src/indic_pkg.vhd
+set_global_assignment -name VHDL_FILE ../src/base_tiempo.vhd
+set_global_assignment -name VHDL_FILE ../src/metronomo.vhd
+set_global_assignment -name VHDL_FILE ../src/secuenciador.vhd
+set_global_assignment -name VHDL_FILE ../src/display_led.vhd
+set_global_assignment -name VHDL_FILE ../src/lcd_texto.vhd
+set_global_assignment -name VHDL_FILE ../src/lcd_i2c.vhd
+set_global_assignment -name VHDL_FILE ../src/bloque_tiempo.vhd
+set_global_assignment -name VHDL_FILE ../src/bloque_indicadores.vhd
