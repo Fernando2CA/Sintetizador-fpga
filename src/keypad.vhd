@@ -92,8 +92,13 @@ begin
                         v_code    := std_logic_vector(to_unsigned(row_idx * 4 + 3, 4));
                     end if;
 
-                    raw_pressed <= v_pressed;
-                    raw_code    <= v_code;
+                    if v_pressed = '1' then
+                        raw_pressed <= '1';
+                        raw_code    <= v_code;
+                    elsif raw_pressed = '1' and
+                          row_idx = to_integer(unsigned(raw_code(3 downto 2))) then
+                        raw_pressed <= '0';          -- se soltó: solo lo detecta su propia fila
+                    end if;
 
                     if row_idx = 3 then
                         row_idx <= 0;
